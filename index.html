@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendyCloth - Fashion Store</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+        header { background: #222; color: white; padding: 1em; text-align: center; position: relative; }
+        nav { background: #333; padding: 1em; }
+        nav a { color: white; margin: 0 1em; text-decoration: none; }
+        #cart-count { position: absolute; top: 10px; right: 20px; background: red; border-radius: 50%; padding: 5px 10px; font-size: 12px; }
+        .carousel { position: relative; max-width: 100%; margin: auto; overflow: hidden; }
+        .slides { display: flex; transition: transform 0.5s ease; }
+        .slide { min-width: 100%; }
+        .slide img { width: 100%; height: auto; max-height: 500px; object-fit: cover; }
+        .prev, .next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 15px; cursor: pointer; font-size: 20px; }
+        .prev { left: 10px; } .next { right: 10px; }
+        .products { display: flex; flex-wrap: wrap; justify-content: center; padding: 2em; gap: 2em; }
+        .product { background: white; width: 300px; padding: 1em; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .product img { width: 100%; height: 300px; object-fit: cover; }
+        .colors { margin: 10px 0; }
+        .color-swatch { width: 30px; height: 30px; display: inline-block; margin: 5px; border: 2px solid #ddd; cursor: pointer; border-radius: 50%; }
+        .color-swatch.selected { border: 3px solid #000; }
+        select, .quantity { margin: 10px 0; }
+        .quantity button { padding: 5px 10px; }
+        .btn { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .add-to-cart { background: #ff9800; color: white; border: none; }
+        .buy-now { background: #4CAF50; color: white; border: none; }
+        footer { background: #222; color: white; text-align: center; padding: 2em; margin-top: 2em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TrendyCloth</h1>
+        <p>Shop the Latest Fashion Trends</p>
+        <div id="cart-count">0</div>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Sale</a>
+        <a href="#">Cart</a>
+    </nav>
+
+    <!-- Carousel with real banners -->
+    <div class="carousel">
+        <div class="slides">
+            <div class="slide"><img src="https://s3-alpha.figma.com/hub/file/2541889021/e03680a6-5303-4dd6-af7d-51a667db2ed2-cover.png" alt="Fashion Banner 1"></div>
+            <div class="slide"><img src="https://s3-alpha.figma.com/hub/file/2487300310/4b7cf365-091f-4df0-818e-d57f3e021fec-cover.png" alt="Fashion Banner 2"></div>
+            <div class="slide"><img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/summer-fashion-sale-banner-design-template-62077c541db2b288dbccd6d9d1c9af3d_screen.jpg?ts=1649932911" alt="Summer Sale"></div>
+        </div>
+        <button class="prev" onclick="plusSlides(-1)">&#10094;</button>
+        <button class="next" onclick="plusSlides(1)">&#10095;</button>
+    </div>
+
+    <section class="products">
+        <h2 style="width:100%; text-align:center;">Featured Products</h2>
+
+        <!-- Product 1: T-Shirt -->
+        <div class="product">
+            <img id="img1" src="http://perkclothing.com/cdn/shop/articles/Frame_70_2defd3a4-5c30-4bd9-b0fd-d6fa2aee2d84.jpg?v=1695051861" alt="Casual T-Shirt">
+            <h3>Men's Casual T-Shirt</h3>
+            <p>$24.99</p>
+            <div class="colors">
+                <span class="color-swatch" style="background:#fff;" data-img="https://antoniosclothing.com/cdn/shop/files/S67ae57e32eda436ea94ca57628e36a5dJ.webp?v=1741028975&width=793" onclick="changeImage(this, 'img1')"></span>
+                <span class="color-swatch" style="background:#000;" data-img="https://cdn-ildmmeg.nitrocdn.com/HsBoHCElQfPSMjUNFwFaglHkPqsfelDP/assets/images/optimized/rev-04caedd/hespokestyle.com/wp-content/uploads/2020/06/t-shirt-with-suit-outfit-summer-casual-navy-jacket-rayban-sunglasses-style-men.jpg" onclick="changeImage(this, 'img1')"></span>
+                <span class="color-swatch" style="background:#808080;" data-img="https://media.istockphoto.com/id/1311079121/photo/handsome-young-man-wearing-white-tshirt-posing-on-city-street-background-casual-style.jpg?s=612x612&w=0&k=20&c=2TXqeY9c1XX7BGLGv2UeRoyCFzWLtAPkweghj_lFMUo=" onclick="changeImage(this, 'img1')"></span>
+            </div>
+            <select><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+            <div class="quantity">Qty: <button onclick="changeQty(this, -1)">-</button> <span>1</span> <button onclick="changeQty(this, 1)">+</button></div>
+            <button class="btn add-to-cart" onclick="addToCart()">Add to Cart</button>
+            <button class="btn buy-now" onclick="alert('Purchased!')">Buy Now</button>
+        </div>
+
+        <!-- Product 2: Summer Dress -->
+        <div class="product">
+            <img id="img2" src="https://sharingajourney.com/wp-content/uploads/2023/06/DSC09332.jpg" alt="Summer Dress">
+            <h3>Women's Summer Dress</h3>
+            <p>$59.99</p>
+            <div class="colors">
+                <span class="color-swatch" style="background:#ff69b4;" data-img="https://www.instyle.com/thmb/ax96b1dY18q8JVxjAlmDqNrLMcY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/summer-dresses-for-women-lede-image-9a6ca296a20d48f79ca8d2fc7e5b85af.jpg" onclick="changeImage(this, 'img2')"></span>
+                <span class="color-swatch" style="background:#fff;" data-img="https://www.pacificplace.com.hk/-/media/images/pacificplace2/thestylesheet_article/summer-dresses-q2-2024/pacific-place-summer-dresses-1.ashx?rev=93478ff69411457eb683b7c0e0773a25&hash=267432A19B49B2760EC9B2643CE76474" onclick="changeImage(this, 'img2')"></span>
+                <span class="color-swatch" style="background:#add8e6;" data-img="https://www.lizzieinlace.com/wp-content/uploads/2024/06/4-summer-dresses-1440x1157.jpg" onclick="changeImage(this, 'img2')"></span>
+            </div>
+            <select><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+            <div class="quantity">Qty: <button onclick="changeQty(this, -1)">-</button> <span>1</span> <button onclick="changeQty(this, 1)">+</button></div>
+            <button class="btn add-to-cart" onclick="addToCart()">Add to Cart</button>
+            <button class="btn buy-now" onclick="alert('Purchased!')">Buy Now</button>
+        </div>
+
+        <!-- Product 3: Denim Jeans -->
+        <div class="product">
+            <img id="img3" src="https://hips.hearstapps.com/hmg-prod/images/two-women-wearing-jeans-663de0b34fa54.jpg?crop=0.8847164851671048xw:1xh;center,top&resize=1200:*" alt="Denim Jeans">
+            <h3>Blue Denim Jeans</h3>
+            <p>$69.99</p>
+            <div class="colors">
+                <span class="color-swatch" style="background:#000080;" data-img="http://farotelle.com/cdn/shop/articles/1000050758.jpg?v=1720487780" onclick="changeImage(this, 'img3')"></span>
+                <span class="color-swatch" style="background:#4682b4;" data-img="https://cdn.mos.cms.futurecdn.net/X3yZM7khczbvnvYNJkeVoN-1920-80.jpg" onclick="changeImage(this, 'img3')"></span>
+            </div>
+            <select><option>28</option><option>30</option><option>32</option><option>34</option></select>
+            <div class="quantity">Qty: <button onclick="changeQty(this, -1)">-</button> <span>1</span> <button onclick="changeQty(this, 1)">+</button></div>
+            <button class="btn add-to-cart" onclick="addToCart()">Add to Cart</button>
+            <button class="btn buy-now" onclick="alert('Purchased!')">Buy Now</button>
+        </div>
+
+        <!-- Product 4: Hoodie -->
+        <div class="product">
+            <img id="img4" src="https://cdn.mos.cms.futurecdn.net/EceMDy8S5msotT9Z3V9Jv9.jpg" alt="Cozy Hoodie">
+            <h3>Cozy Hoodie</h3>
+            <p>$49.99</p>
+            <div class="colors">
+                <span class="color-swatch" style="background:#808080;" data-img="https://media.glamour.com/photos/690114c79cb93577755daf9d/16:9/w_4944,h_2781,c_limit/2228849424" onclick="changeImage(this, 'img4')"></span>
+                <span class="color-swatch" style="background:#000;" data-img="https://cdn.mos.cms.futurecdn.net/8yqCkBhX3iavWaqBfkE2A4.jpg" onclick="changeImage(this, 'img4')"></span>
+                <span class="color-swatch" style="background:#d3d3d3;" data-img="https://themomedit.com/wp-content/uploads/2021/08/gray_tops_sweatshirt-puffsleeve_minkoff-7-1068x712.jpg" onclick="changeImage(this, 'img4')"></span>
+            </div>
+            <select><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+            <div class="quantity">Qty: <button onclick="changeQty(this, -1)">-</button> <span>1</span> <button onclick="changeQty(this, 1)">+</button></div>
+            <button class="btn add-to-cart" onclick="addToCart()">Add to Cart</button>
+            <button class="btn buy-now" onclick="alert('Purchased!')">Buy Now</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 TrendyCloth. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        showSlides(slideIndex);
+        setInterval(() => plusSlides(1), 5000); // Auto-play
+
+        function plusSlides(n) {
+            slideIndex += n;
+            if (slideIndex >= totalSlides) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = totalSlides - 1;
+            slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        function changeImage(element, imgId) {
+            document.querySelectorAll(`#${imgId} ~ .colors .color-swatch`).forEach(s => s.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById(imgId).src = element.dataset.img;
+        }
+
+        function changeQty(btn, change) {
+            const qtySpan = btn.parentNode.querySelector('span');
+            let qty = parseInt(qtySpan.textContent) + change;
+            if (qty < 1) qty = 1;
+            qtySpan.textContent = qty;
+        }
+
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            alert('Added to cart!');
+        }
+
+        // Auto-select first color
+        document.querySelectorAll('.color-swatch').forEach(s => { if (!s.previousElementSibling) s.classList.add('selected'); });
+    </script>
+</body>
+</html>
